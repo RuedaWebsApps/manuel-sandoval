@@ -1,18 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
-  "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/qr",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/links",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/conecta",
+      "source": "/((?!assets/|images/|favicon\\.ico).*)",
       "destination": "/index.html"
     }
   ],
