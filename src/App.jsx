@@ -792,36 +792,50 @@ export default function App() {
 
       {/* Clean Editorial Footer */}
       <footer className="border-t border-[#0D1526]/8 bg-white py-12">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3.5">
-            <img
-              src="/images/don-manuel-rostro.png"
-              alt="Don Manuel"
-              className="h-11 w-11 rounded-full bg-[#F4F7FD] object-contain p-0.5 ring-1 ring-[#C99A26]/40"
-            />
-            <div>
-              <p className="text-sm font-extrabold text-[#0D1526]">
-                Manuel Sandoval · Don Manuel
-              </p>
-              <p className="text-xs text-[#64748B]">Austin, Texas</p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3.5">
+              <img
+                src="/images/don-manuel-rostro.png"
+                alt="Don Manuel"
+                className="h-11 w-11 rounded-full bg-[#F4F7FD] object-contain p-0.5 ring-1 ring-[#C99A26]/40"
+              />
+              <div>
+                <p className="text-sm font-extrabold text-[#0D1526]">
+                  Manuel Sandoval · Don Manuel
+                </p>
+                <p className="text-xs text-[#64748B]">Austin, Texas</p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 text-xs font-semibold text-[#475569]">
+              {CONTACT_INFO.socials.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-[#16358A]"
+                >
+                  {s.label}
+                </a>
+              ))}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-xs font-semibold text-[#475569]">
-            {CONTACT_INFO.socials.map((s) => (
+          <div className="flex flex-col items-start justify-between gap-2 border-t border-[#0D1526]/6 pt-6 text-xs text-[#64748B] sm:flex-row sm:items-center">
+            <p>© {new Date().getFullYear()} Manuel Sandoval. Todos los derechos reservados.</p>
+            <p>
+              Sitio web creado por{' '}
               <a
-                key={s.id}
-                href={s.url}
+                href="https://ruedalarolamedia.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-[#16358A]"
+                className="font-bold text-[#16358A] transition-colors hover:text-[#8F680D]"
               >
-                {s.label}
+                Rueda la Rola Media
               </a>
-            ))}
-            <span className="text-[#94A3B8]">
-              © {new Date().getFullYear()} Manuel Sandoval
-            </span>
+            </p>
           </div>
         </div>
       </footer>

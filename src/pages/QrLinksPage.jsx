@@ -314,8 +314,16 @@ export default function QrLinksPage() {
 
       {/* Compact Single-Line Footer */}
       <footer className="relative z-10 shrink-0 text-center">
-        <p className="text-[10px] font-semibold text-[#94A3B8]">
-          © {new Date().getFullYear()} Manuel Sandoval · Austin, TX
+        <p className="text-[10.5px] font-medium text-[#64748B]">
+          © {new Date().getFullYear()} Manuel Sandoval · Creado por{' '}
+          <a
+            href="https://ruedalarolamedia.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#16358A] transition-colors hover:text-[#8F680D]"
+          >
+            Rueda la Rola Media
+          </a>
         </p>
       </footer>
     </div>
