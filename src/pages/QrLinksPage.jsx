@@ -6,6 +6,7 @@ import {
   EnvelopeSimple,
   FacebookLogo,
   Globe,
+  InstagramLogo,
   MapPin,
   ShareNetwork,
   TiktokLogo,
@@ -19,14 +20,6 @@ const EASE_OUT = [0.22, 1, 0.36, 1]
 
 const SOCIAL_TILES = [
   {
-    id: 'tiktok',
-    title: 'TikTok',
-    handle: '@donmanuelsandoval',
-    url: 'https://www.tiktok.com/@donmanuelsandoval',
-    icon: TiktokLogo,
-    accentBg: 'bg-[#EEF3FC] text-[#16358A]',
-  },
-  {
     id: 'facebook',
     title: 'Facebook',
     handle: 'Manuel Sandoval',
@@ -35,20 +28,28 @@ const SOCIAL_TILES = [
     accentBg: 'bg-[#EEF3FC] text-[#16358A]',
   },
   {
+    id: 'tiktok',
+    title: 'TikTok',
+    handle: '@donmanuelsandoval',
+    url: 'https://www.tiktok.com/@donmanuelsandoval',
+    icon: TiktokLogo,
+    accentBg: 'bg-[#EEF3FC] text-[#16358A]',
+  },
+  {
+    id: 'instagram',
+    title: 'Instagram',
+    handle: '@donmanuel45',
+    url: 'https://www.instagram.com/donmanuel45/',
+    icon: InstagramLogo,
+    accentBg: 'bg-[#FBF5E6] text-[#8F680D]',
+  },
+  {
     id: 'youtube',
     title: 'YouTube',
     handle: '@Manuelsandoval-83',
     url: 'https://www.youtube.com/@Manuelsandoval-83',
     icon: YoutubeLogo,
     accentBg: 'bg-[#FCEEEF] text-[#BE1E2D]',
-  },
-  {
-    id: 'email',
-    title: 'Correo',
-    handle: 'Enviar mensaje',
-    url: `mailto:${CONTACT_INFO.email}`,
-    icon: EnvelopeSimple,
-    accentBg: 'bg-[#FBF5E6] text-[#8F680D]',
   },
 ]
 
@@ -233,7 +234,7 @@ export default function QrLinksPage() {
           </a>
         </motion.div>
 
-        {/* 2x2 Tactile Bento Grid for Socials & Email */}
+        {/* 2x2 Tactile Bento Grid for All 4 Verified Social Networks */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -280,35 +281,64 @@ export default function QrLinksPage() {
           })}
         </motion.div>
 
-        {/* Full-Width Official Website Card */}
+        {/* Bottom Dual Row: Official Website & Direct Email */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.18, ease: EASE_OUT }}
-          className="rounded-2xl bg-[#0D1526]/[0.035] p-[3px] ring-1 ring-[#0D1526]/[0.055]"
+          className="grid grid-cols-2 gap-2.5"
         >
-          <a
-            href="/"
-            className="group flex items-center justify-between gap-3 rounded-[calc(1rem-3px)] bg-white p-2.5 pr-3 shadow-[0_8px_20px_-14px_rgba(22,53,138,0.18)] transition-all duration-200 ease-out hover:bg-[#FCFDFE] active:scale-[0.985]"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FBF5E6] text-[#8F680D]">
-                <Globe size={20} weight="bold" />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs font-extrabold text-[#0D1526] sm:text-sm">
-                  Sitio Web Oficial
-                </p>
-                <p className="truncate text-[11px] font-medium text-[#64748B]">
-                  Plataforma completa y negocios locales
-                </p>
+          <div className="rounded-2xl bg-[#0D1526]/[0.035] p-[3px] ring-1 ring-[#0D1526]/[0.055]">
+            <a
+              href="/"
+              className="group flex items-center justify-between gap-2 rounded-[calc(1rem-3px)] bg-white p-2.5 shadow-[0_8px_20px_-14px_rgba(22,53,138,0.18)] transition-all duration-200 ease-out hover:bg-[#FCFDFE] active:scale-[0.98]"
+            >
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FBF5E6] text-[#8F680D]">
+                  <Globe size={18} weight="bold" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-extrabold text-[#0D1526]">
+                    Sitio Web
+                  </p>
+                  <p className="truncate text-[10.5px] font-medium text-[#64748B]">
+                    Plataforma oficial
+                  </p>
+                </div>
               </div>
-            </div>
+              <ArrowUpRight
+                size={13}
+                weight="bold"
+                className="shrink-0 text-[#94A3B8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#16358A]"
+              />
+            </a>
+          </div>
 
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F4F7FD] text-[#16358A] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              <ArrowUpRight size={14} weight="bold" />
-            </span>
-          </a>
+          <div className="rounded-2xl bg-[#0D1526]/[0.035] p-[3px] ring-1 ring-[#0D1526]/[0.055]">
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              className="group flex items-center justify-between gap-2 rounded-[calc(1rem-3px)] bg-white p-2.5 shadow-[0_8px_20px_-14px_rgba(22,53,138,0.18)] transition-all duration-200 ease-out hover:bg-[#FCFDFE] active:scale-[0.98]"
+            >
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF3FC] text-[#16358A]">
+                  <EnvelopeSimple size={18} weight="bold" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-extrabold text-[#0D1526]">
+                    Correo
+                  </p>
+                  <p className="truncate text-[10.5px] font-medium text-[#64748B]">
+                    Escribir mensaje
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight
+                size={13}
+                weight="bold"
+                className="shrink-0 text-[#94A3B8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#16358A]"
+              />
+            </a>
+          </div>
         </motion.div>
       </main>
 

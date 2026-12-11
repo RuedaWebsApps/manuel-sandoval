@@ -8,16 +8,22 @@ export const CONTACT_INFO = {
   whatsappUrl: 'https://wa.me/15129491803',
   socials: [
     {
+      id: 'facebook',
+      label: 'Facebook',
+      handle: 'Manuel Sandoval',
+      url: 'https://www.facebook.com/share/18tTiJRRdy/?mibextid=wwXIfr',
+    },
+    {
       id: 'tiktok',
       label: 'TikTok',
       handle: '@donmanuelsandoval',
       url: 'https://www.tiktok.com/@donmanuelsandoval',
     },
     {
-      id: 'facebook',
-      label: 'Facebook',
-      handle: 'Manuel Sandoval',
-      url: 'https://www.facebook.com/share/18tTiJRRdy/?mibextid=wwXIfr',
+      id: 'instagram',
+      label: 'Instagram',
+      handle: '@donmanuel45',
+      url: 'https://www.instagram.com/donmanuel45/',
     },
     {
       id: 'youtube',
